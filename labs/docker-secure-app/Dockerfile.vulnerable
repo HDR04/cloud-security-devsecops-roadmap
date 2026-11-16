@@ -1,0 +1,12 @@
+# Vulnerable image — Week 2 break/fix starting point. DO NOT use as-is.
+# Two deliberate flaws to find and fix (see README.md):
+#   1. Runs as root (no USER instruction).
+#   2. A secret baked into the image with ENV (visible in `docker history`
+#      and in the image layers even after the container stops).
+# The secret below is FAKE, for training only — never put a real key here.
+FROM python:3.12
+WORKDIR /app
+ENV API_KEY="sk-fake-formation-a-ne-jamais-utiliser"
+COPY app.py .
+EXPOSE 8000
+CMD ["python", "app.py"]
