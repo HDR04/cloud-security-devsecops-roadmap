@@ -1,0 +1,12 @@
+# Bonus (roadmap S2): run the secure image with Compose.
+# The secret, if the app ever needed one, would come from the shell
+# environment at runtime — never from the Dockerfile.
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    read_only: true
+    # API_KEY=${API_KEY:-}   # uncomment only if the app needs one
